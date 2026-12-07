@@ -1,33 +1,34 @@
-OPÉRATION CHRONOS — PIÈCE E-009
-FICHE DE RENSEIGNEMENT CONTEXTUELLE
-Référence : LK-23-1104
-Sujet : Revendication « LockBit »
-Date de rédaction : 04/11/2023
-Classification : SYNTHÈSE PÉDAGOGIQUE — NON OPÉRATIONNELLE
+OPÉRATION CHRONOS — PREUVE E-009
+FICHE DE CONTEXTE : QUE SIGNIFIE LE NOM LOCKBIT ?
 
-CONTEXTE
-LockBit est le nom d'une famille d'opérations de rançongiciel connue publiquement. Le nom peut apparaître dans des notes de rançon, mais cette mention ne constitue pas à elle seule une preuve d'identité.
+Date : 4 novembre 2023
+Dossier : LK-23-1104
+Document pédagogique fictif.
 
-ÉLÉMENTS COMPATIBLES AVEC UN INCIDENT DE TYPE RANÇONGICIEL
-- Indisponibilité de fichiers et de partages réseau.
-- Volume anormal de modifications ou renommages de fichiers.
-- Présence d'une note de rançon.
-- Activité inhabituelle précédant l'impact apparent.
+POUR COMPRENDRE
+LockBit est le nom d'un groupe et d'une famille de rançongiciels connus publiquement. Dans notre affaire, ce nom apparaît sur le message découvert chez HexaTech.
 
-ÉLÉMENTS MANQUANTS POUR UNE ATTRIBUTION
-- Échantillon de logiciel malveillant vérifié.
-- Indicateurs techniques validés et corrélés à une source fiable.
-- Analyse indépendante de l'infrastructure et des outils utilisés.
-- Éléments permettant d'écarter une imitation ou une fausse revendication.
+Un rançongiciel est un programme qui bloque l'accès à des fichiers ou les chiffre, puis réclame de l'argent pour tenter de les rendre accessibles.
 
-CONCLUSION PROVISOIRE
-Les pièces E-002, E-005, E-006, E-007 et E-008 soutiennent l'hypothèse d'un incident impliquant un rançongiciel. Elles ne suffisent pas à attribuer l'attaque à LockBit. L'origine exacte, l'étendue d'une éventuelle exfiltration et le mode opératoire restent à établir.
+LES INDICES QUI FONT PENSER À UN RANÇONGICIEL
+- Des employés ne peuvent plus ouvrir leurs documents.
+- De nombreux fichiers ont été modifiés en peu de temps.
+- Une note réclame de l'argent.
+- Une activité inhabituelle a été observée avant la découverte du message.
 
-CONSIGNE AUX AGENTS
-Séparer explicitement dans le rapport :
-1. Faits directement observés.
-2. Témoignages et informations déclaratives.
-3. Hypothèses soutenues par plusieurs indices.
-4. Points qui restent inconnus.
+CE QUI RESTE À VÉRIFIER
+- Nous n'avons pas identifié avec certitude le programme utilisé.
+- Nous ne savons pas qui a réellement envoyé le message.
+- Nous ne savons pas si des informations ont été copiées hors de l'entreprise.
+- Le nom LockBit pourrait être utilisé pour tromper ou impressionner la victime.
 
-FIN DU DOCUMENT — E-009
+CONCLUSION POUR L'ENQUÊTE
+Les preuves disponibles rendent crédible l'hypothèse d'une attaque par rançongiciel. En revanche, elles ne suffisent pas à affirmer que LockBit est responsable.
+
+COMMENT PRÉSENTER VOTRE CONCLUSION
+Un fait : plusieurs fichiers sont devenus inaccessibles.
+Un indice : le message affiche le nom LockBit.
+Une hypothèse : l'entreprise a subi une attaque par rançongiciel.
+Une question ouverte : qui est réellement à l'origine de l'attaque ?
+
+FIN DE LA PREUVE E-009
