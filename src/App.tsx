@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import {
   Activity, AlertTriangle, ArrowDownRight, ArrowRight, AudioLines, BadgeCheck, Bell, BookOpen,
   Check, ChevronRight, Clock3, Command, Crosshair, FileSearch, FileText, Fingerprint, FolderOpen,
-  Globe2, HardDrive, Inbox, LayoutDashboard, LockKeyhole, MapPinned, Menu, Network, Play, Radio, Monitor, Server, Paperclip, AlertCircle,
+  Globe2, HardDrive, Inbox, LayoutDashboard, LockKeyhole, MapPinned, Menu, Network, Play, Radio, Mail, Monitor, Server, Paperclip, AlertCircle,
   Search, Shield, ShieldAlert, Terminal, X, BookmarkPlus, Lightbulb
 } from "lucide-react";
 
