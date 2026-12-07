@@ -4,7 +4,7 @@ import {
   Activity, AlertTriangle, ArrowDownRight, ArrowRight, AudioLines, BadgeCheck, Bell, BookOpen,
   Check, ChevronRight, Clock3, Command, Crosshair, FileSearch, FileText, Fingerprint, FolderOpen,
   Globe2, HardDrive, Inbox, LayoutDashboard, LockKeyhole, MapPinned, Menu, Network, Play, Radio,
-  Search, Shield, ShieldAlert, Terminal, X
+  Search, Shield, ShieldAlert, Terminal, X, BookmarkPlus, Lightbulb
 } from "lucide-react";
 
 type Mission = { id: number; title: string; subtitle: string; detail: string; icon: typeof Shield; tasks: string[] };
