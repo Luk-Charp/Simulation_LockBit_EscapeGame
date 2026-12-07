@@ -1,0 +1,11 @@
+timestamp_utc,source,event_id,account,source_host,source_ip,result,notes
+2023-11-03T17:58:12Z,AD-01,4624,h.morel,WS-FIN-07,192.0.2.44,success,Ouverture de session interactive habituelle
+2023-11-03T18:31:06Z,AD-01,4625,h.morel,WS-FIN-07,192.0.2.44,failure,Échec de connexion
+2023-11-03T18:34:51Z,AD-01,4624,h.morel,WS-FIN-07,192.0.2.44,success,Ouverture de session après échec
+2023-11-03T18:47:09Z,AD-01,4624,h.morel,WS-FIN-07,192.0.2.44,success,Session interactive
+2023-11-03T18:52:40Z,AD-01,4624,svc_backup,WS-FIN-07,192.0.2.44,success,Authentification réseau inhabituelle pour ce compte de service
+2023-11-03T18:53:02Z,AD-01,4672,svc_backup,WS-FIN-07,192.0.2.44,success,Privilèges spéciaux attribués
+2023-11-04T08:41:17Z,AD-01,4624,h.morel,WS-FIN-07,192.0.2.44,success,Session interactive
+2023-11-04T08:57:33Z,AD-01,4625,svc_backup,FILE-SRV-01,192.0.2.44,failure,Échec d'authentification réseau
+2023-11-04T08:58:01Z,AD-01,4625,svc_backup,FILE-SRV-02,192.0.2.44,failure,Échec d'authentification réseau
+2023-11-04T09:01:45Z,AD-01,4624,admin.it,IT-ADMIN-02,192.0.2.18,success,Connexion de l'équipe informatique après alerte

@@ -1,0 +1,27 @@
+OPÉRATION CHRONOS — PIÈCE E-008
+COPIE DE LA NOTE DÉCOUVERTE SUR UN POSTE
+Référence : LK-23-1104
+Collecte déclarée : 04/11/2023 — 09:06
+Hôte : WS-FIN-07
+Classification : ARTEFACT FICTIF POUR EXERCICE
+
+--- DÉBUT DE LA NOTE REPRODUITE ---
+
+YOUR FILES HAVE BEEN ENCRYPTED.
+Your organization identifier: HEXATECH-DEMO-1104
+The name "LockBit" appears in this message.
+
+Contact instructions and payment details have been omitted from this educational copy.
+
+--- FIN DE LA NOTE REPRODUITE ---
+
+OBSERVATIONS DE L'ANALYSTE
+- La note revendique l'utilisation du nom LockBit.
+- Aucun mécanisme d'authentification de l'auteur n'est fourni.
+- Le texte seul ne permet pas d'attribuer l'incident à un groupe.
+- Conserver une copie horodatée et comparer son empreinte avec les autres copies collectées.
+
+RAPPEL
+Une revendication peut être mensongère, opportuniste ou copiée. L'attribution exige plusieurs éléments indépendants et convergents.
+
+FIN DU DOCUMENT — E-008

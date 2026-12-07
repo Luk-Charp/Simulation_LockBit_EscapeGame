@@ -1,0 +1,8 @@
+timestamp_utc,source_host,destination,destination_port,protocol,action,context
+2023-11-03T18:40:19Z,WS-FIN-07,203.0.113.77,443,TCP,allowed,Adresse TEST-NET-3 réservée à la documentation
+2023-11-03T18:41:02Z,WS-FIN-07,updates.hexa-example.example,443,TLS,allowed,Domaine fictif observé après exécution du document
+2023-11-03T18:52:44Z,WS-FIN-07,192.0.2.10,445,TCP,allowed,Accès SMB vers serveur interne AD-01
+2023-11-03T18:54:09Z,WS-FIN-07,192.0.2.21,445,TCP,allowed,Accès SMB vers FILE-SRV-01
+2023-11-03T18:55:31Z,WS-FIN-07,192.0.2.22,445,TCP,allowed,Accès SMB vers FILE-SRV-02
+2023-11-04T08:55:14Z,WS-FIN-07,203.0.113.77,443,TCP,blocked,Connexion bloquée après isolement partiel
+2023-11-04T09:00:02Z,IT-ADMIN-02,192.0.2.10,3389,TCP,allowed,Accès d'administration attendu après alerte

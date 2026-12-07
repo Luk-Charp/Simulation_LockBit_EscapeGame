@@ -1,0 +1,29 @@
+OPÉRATION CHRONOS — PIÈCE E-002
+RAPPORT INITIAL D'INCIDENT
+Référence : LK-23-1104
+Organisation : HexaTech Industries (organisation fictive)
+Rédigé par : Sophie Martin, responsable informatique
+Date de transmission : 04/11/2023 — 09:14
+Classification : DOCUMENT PÉDAGOGIQUE FICTIF
+
+1. SYNTHÈSE
+Depuis le 04 novembre au matin, plusieurs utilisateurs déclarent ne plus pouvoir ouvrir leurs fichiers partagés. Des postes affichent une note de rançon qui mentionne le nom « LockBit ». Plusieurs serveurs internes sont signalés comme indisponibles.
+
+2. PREMIERS SIGNAUX RAPPORTÉS
+- 03/11/2023, 18:42 : un salarié du service comptabilité signale une fenêtre de connexion inhabituelle après ouverture d'une pièce jointe reçue par courriel.
+- 04/11/2023, 08:45 : premiers appels au support concernant des fichiers renommés ou inaccessibles.
+- 04/11/2023, 08:58 : l'équipe informatique constate l'indisponibilité de deux répertoires partagés.
+- 04/11/2023, 09:06 : une note de rançon est repérée sur plusieurs postes.
+- 04/11/2023, 09:14 : signalement transmis à la cellule d'investigation.
+
+3. PÉRIMÈTRE CONNU À CETTE HEURE
+Postes utilisateurs : 6 signalements
+Serveurs de fichiers : 2 indisponibles
+Serveur de messagerie : fonctionnement normal selon le premier contrôle
+Sauvegardes : état non confirmé
+Exfiltration de données : aucun élément vérifié à ce stade
+
+4. LIMITES
+Ce document est un premier témoignage, pas une conclusion technique. Les horaires sont déclaratifs et doivent être confrontés aux journaux. La mention « LockBit » dans une note ne prouve pas l'identité de l'auteur.
+
+FIN DU DOCUMENT — E-002

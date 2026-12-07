@@ -1,0 +1,10 @@
+timestamp_utc,host,source,event,details,assessment
+2023-11-03T18:39:22Z,WS-FIN-07,MailClient,AttachmentOpened,Facture_Novembre.docm,À examiner
+2023-11-03T18:40:03Z,WS-FIN-07,Office,ChildProcess,WINWORD.EXE spawned powershell.exe,Anomalie
+2023-11-03T18:40:11Z,WS-FIN-07,PowerShell,ProcessStart,Encoded command recorded in process log,Contenu à analyser
+2023-11-03T18:42:18Z,WS-FIN-07,Endpoint,Detection,Unusual script execution behavior,Détection faible confiance
+2023-11-03T18:52:40Z,WS-FIN-07,Security,Logon,svc_backup network logon,À corréler avec E-005
+2023-11-03T18:53:02Z,WS-FIN-07,Security,PrivilegeAssignment,Special privileges assigned to svc_backup,À corréler avec E-005
+2023-11-04T08:46:09Z,WS-FIN-07,FileSystem,FileRename,Multiple document extensions changed,Impact possible
+2023-11-04T08:48:51Z,WS-FIN-07,Endpoint,Detection,High volume of file modifications,Impact possible
+2023-11-04T08:55:14Z,WS-FIN-07,Network,ConnectionAttempt,203.0.113.77:443,Adresse de documentation réservée

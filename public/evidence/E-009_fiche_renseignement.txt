@@ -1,0 +1,33 @@
+OPÉRATION CHRONOS — PIÈCE E-009
+FICHE DE RENSEIGNEMENT CONTEXTUELLE
+Référence : LK-23-1104
+Sujet : Revendication « LockBit »
+Date de rédaction : 04/11/2023
+Classification : SYNTHÈSE PÉDAGOGIQUE — NON OPÉRATIONNELLE
+
+CONTEXTE
+LockBit est le nom d'une famille d'opérations de rançongiciel connue publiquement. Le nom peut apparaître dans des notes de rançon, mais cette mention ne constitue pas à elle seule une preuve d'identité.
+
+ÉLÉMENTS COMPATIBLES AVEC UN INCIDENT DE TYPE RANÇONGICIEL
+- Indisponibilité de fichiers et de partages réseau.
+- Volume anormal de modifications ou renommages de fichiers.
+- Présence d'une note de rançon.
+- Activité inhabituelle précédant l'impact apparent.
+
+ÉLÉMENTS MANQUANTS POUR UNE ATTRIBUTION
+- Échantillon de logiciel malveillant vérifié.
+- Indicateurs techniques validés et corrélés à une source fiable.
+- Analyse indépendante de l'infrastructure et des outils utilisés.
+- Éléments permettant d'écarter une imitation ou une fausse revendication.
+
+CONCLUSION PROVISOIRE
+Les pièces E-002, E-005, E-006, E-007 et E-008 soutiennent l'hypothèse d'un incident impliquant un rançongiciel. Elles ne suffisent pas à attribuer l'attaque à LockBit. L'origine exacte, l'étendue d'une éventuelle exfiltration et le mode opératoire restent à établir.
+
+CONSIGNE AUX AGENTS
+Séparer explicitement dans le rapport :
+1. Faits directement observés.
+2. Témoignages et informations déclaratives.
+3. Hypothèses soutenues par plusieurs indices.
+4. Points qui restent inconnus.
+
+FIN DU DOCUMENT — E-009
