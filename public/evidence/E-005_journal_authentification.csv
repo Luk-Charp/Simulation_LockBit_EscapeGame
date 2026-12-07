@@ -1,11 +1,11 @@
-timestamp_utc,source,event_id,account,source_host,source_ip,result,notes
-2023-11-03T17:58:12Z,AD-01,4624,h.morel,WS-FIN-07,192.0.2.44,success,Ouverture de session interactive habituelle
-2023-11-03T18:31:06Z,AD-01,4625,h.morel,WS-FIN-07,192.0.2.44,failure,Échec de connexion
-2023-11-03T18:34:51Z,AD-01,4624,h.morel,WS-FIN-07,192.0.2.44,success,Ouverture de session après échec
-2023-11-03T18:47:09Z,AD-01,4624,h.morel,WS-FIN-07,192.0.2.44,success,Session interactive
-2023-11-03T18:52:40Z,AD-01,4624,svc_backup,WS-FIN-07,192.0.2.44,success,Authentification réseau inhabituelle pour ce compte de service
-2023-11-03T18:53:02Z,AD-01,4672,svc_backup,WS-FIN-07,192.0.2.44,success,Privilèges spéciaux attribués
-2023-11-04T08:41:17Z,AD-01,4624,h.morel,WS-FIN-07,192.0.2.44,success,Session interactive
-2023-11-04T08:57:33Z,AD-01,4625,svc_backup,FILE-SRV-01,192.0.2.44,failure,Échec d'authentification réseau
-2023-11-04T08:58:01Z,AD-01,4625,svc_backup,FILE-SRV-02,192.0.2.44,failure,Échec d'authentification réseau
-2023-11-04T09:01:45Z,AD-01,4624,admin.it,IT-ADMIN-02,192.0.2.18,success,Connexion de l'équipe informatique après alerte
+Heure,Ordinateur concerné,Nom du compte,Action observée,Résultat,Explication simple
+03/11 17:58,WS-FIN-07,h.morel,Connexion habituelle,Réussie,Hugo ouvre normalement sa session
+03/11 18:31,WS-FIN-07,h.morel,Tentative de connexion,Refusée,Une première tentative échoue
+03/11 18:34,WS-FIN-07,h.morel,Connexion,Réussie,Hugo parvient à ouvrir sa session
+03/11 18:47,WS-FIN-07,h.morel,Connexion,Réussie,Activité habituelle de l'utilisateur
+03/11 18:52,WS-FIN-07,svc_backup,Connexion du compte de sauvegarde,Réussie,Ce compte automatique est utilisé à un moment inhabituel
+03/11 18:53,WS-FIN-07,svc_backup,Accès avec droits étendus,Accordé,Le compte obtient des permissions importantes
+04/11 08:41,WS-FIN-07,h.morel,Connexion,Réussie,Hugo ouvre sa session le lendemain
+04/11 08:57,FILE-SRV-01,svc_backup,Tentative de connexion,Refusée,Le compte automatique essaie d'accéder au premier espace partagé
+04/11 08:58,FILE-SRV-02,svc_backup,Tentative de connexion,Refusée,Le même compte essaie le second espace partagé
+04/11 09:01,IT-ADMIN-02,admin.it,Connexion de l'informaticien,Réussie,Connexion effectuée après le signalement de l'incident
