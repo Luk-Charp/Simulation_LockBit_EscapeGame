@@ -1,27 +1,34 @@
-OPÉRATION CHRONOS — PIÈCE E-008
-COPIE DE LA NOTE DÉCOUVERTE SUR UN POSTE
-Référence : LK-23-1104
-Collecte déclarée : 04/11/2023 — 09:06
-Hôte : WS-FIN-07
-Classification : ARTEFACT FICTIF POUR EXERCICE
+OPÉRATION CHRONOS — PREUVE E-008
+MESSAGE DÉCOUVERT SUR UN ORDINATEUR
 
---- DÉBUT DE LA NOTE REPRODUITE ---
+Date de découverte : 4 novembre 2023, 9 h 06
+Ordinateur : WS-FIN-07
+Dossier : LK-23-1104
+Copie fictive réalisée pour l'exercice.
 
-YOUR FILES HAVE BEEN ENCRYPTED.
-Your organization identifier: HEXATECH-DEMO-1104
-The name "LockBit" appears in this message.
+MESSAGE AFFICHÉ À L'ÉCRAN
 
-Contact instructions and payment details have been omitted from this educational copy.
+« VOS FICHIERS ONT ÉTÉ BLOQUÉS.
 
---- FIN DE LA NOTE REPRODUITE ---
+Pour récupérer l'accès à vos documents, une somme d'argent vous est réclamée.
 
-OBSERVATIONS DE L'ANALYSTE
-- La note revendique l'utilisation du nom LockBit.
-- Aucun mécanisme d'authentification de l'auteur n'est fourni.
-- Le texte seul ne permet pas d'attribuer l'incident à un groupe.
-- Conserver une copie horodatée et comparer son empreinte avec les autres copies collectées.
+Le nom LockBit apparaît dans ce message. »
 
-RAPPEL
-Une revendication peut être mensongère, opportuniste ou copiée. L'attribution exige plusieurs éléments indépendants et convergents.
+Les coordonnées de paiement et les instructions de contact ne sont pas reproduites dans cette version pédagogique.
 
-FIN DU DOCUMENT — E-008
+CE QUE CE MESSAGE NOUS APPREND
+- Quelqu'un cherche à faire pression sur l'entreprise en bloquant l'accès à ses fichiers.
+- Le message réclame de l'argent : c'est ce qu'on appelle une rançon.
+- Le nom LockBit est écrit dans le message.
+
+CE QUE CE MESSAGE NE PROUVE PAS
+N'importe qui pourrait écrire le nom LockBit dans un message. Cette seule mention ne permet donc pas de savoir qui est réellement responsable de l'attaque.
+
+PETIT LEXIQUE
+Rançon : somme d'argent réclamée en échange de quelque chose.
+Rançongiciel : logiciel malveillant qui bloque ou chiffre des fichiers pour réclamer une rançon.
+
+QUESTION À GARDER EN TÊTE
+Quels autres indices faudrait-il trouver pour vérifier l'identité des auteurs ?
+
+FIN DE LA PREUVE E-008
