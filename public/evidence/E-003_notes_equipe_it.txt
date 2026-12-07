@@ -1,30 +1,42 @@
-OPÉRATION CHRONOS — PIÈCE E-003
-NOTES TECHNIQUES INITIALES
-Référence : LK-23-1104
-Auteur : Équipe informatique HexaTech
-Date : 04/11/2023 — 09:05
-Classification : DOCUMENT PÉDAGOGIQUE FICTIF
+OPÉRATION CHRONOS — PREUVE E-003
+NOTE DE PASSATION DE L'ÉQUIPE INFORMATIQUE
 
-OBSERVATIONS
-- Les partages FILE-SRV-01 et FILE-SRV-02 ne répondent plus aux demandes SMB habituelles.
-- Six postes Windows ont été signalés par le support.
-- Le poste comptabilité WS-FIN-07 est associé au premier signalement utilisateur du 03/11 au soir.
-- Le compte utilisateur h.morel a signalé une fenêtre de connexion inattendue après ouverture d'une pièce jointe.
-- Une tâche planifiée inconnue a été signalée sur WS-FIN-07, mais sa création n'a pas encore été confirmée par une collecte forensique.
-- Les sauvegardes hors ligne n'ont pas encore été testées.
+Date : 4 novembre 2023, 9 h 05
+Rédigée par : équipe informatique de HexaTech
+Dossier : LK-23-1104
+Document fictif créé pour cet exercice.
 
-ACTIONS DÉJÀ EFFECTUÉES
-09:00 — Les deux serveurs de fichiers ont été isolés du réseau utilisateur.
-09:02 — Les équipes ont été invitées à ne pas redémarrer les postes concernés.
-09:05 — Collecte des premières informations auprès du support.
+POUR AIDER L'ÉQUIPE D'ENQUÊTE
+Nous avons commencé à vérifier les ordinateurs et les espaces de stockage de l'entreprise. Voici ce que nous avons compris.
 
-QUESTIONS À RÉSOUDRE
-1. Quel compte a présenté une authentification inhabituelle ?
-2. Le poste WS-FIN-07 est-il le premier système compromis ou seulement le premier signalé ?
-3. Les journaux réseau confirment-ils des communications vers une infrastructure externe ?
-4. Peut-on établir un lien technique entre les événements et la note de rançon ?
+1. L'ORDINATEUR À EXAMINER EN PREMIER
+Le poste WS-FIN-07 appartient au service comptabilité. C'est le premier ordinateur cité dans le signalement reçu hier soir.
+Son utilisateur, Hugo Morel (identifiant informatique : h.morel), explique avoir ouvert une pièce jointe appelée « Facture_Novembre.docm ». Peu après, une fenêtre de connexion inattendue est apparue.
 
-ATTENTION
-Ne pas assimiler une observation non vérifiée à un fait établi. Préserver les originaux et noter toute manipulation.
+2. CE QUI NOUS INQUIÈTE
+- Deux espaces de stockage, FILE-SRV-01 et FILE-SRV-02, ne sont plus accessibles.
+- Plusieurs employés rencontrent le même problème.
+- Une activité inhabituelle a été repérée sur WS-FIN-07 après l'ouverture de la pièce jointe.
+- Un compte informatique nommé svc_backup a été utilisé d'une manière qui ne correspond pas à son usage habituel.
 
-FIN DU DOCUMENT — E-003
+3. CE QUE L'ÉQUIPE A FAIT
+9 h 00 : les deux espaces de stockage ont été déconnectés des ordinateurs des employés pour limiter les dégâts.
+9 h 02 : les employés ont reçu la consigne de ne pas redémarrer les ordinateurs concernés.
+9 h 05 : les premières informations ont été transmises à la cellule d'enquête.
+
+4. LES QUESTIONS AUXQUELLES VOUS DEVEZ RÉPONDRE
+- La pièce jointe « Facture_Novembre.docm » a-t-elle déclenché quelque chose sur l'ordinateur ?
+- Que s'est-il passé juste après son ouverture ?
+- Pourquoi le compte svc_backup a-t-il été utilisé ?
+- L'ordinateur WS-FIN-07 a-t-il communiqué avec un autre ordinateur ou avec Internet ?
+
+PETIT LEXIQUE
+Compte informatique : nom utilisé pour se connecter à un ordinateur ou à un service.
+Compte de service : compte automatique utilisé par un logiciel ou une tâche de l'entreprise.
+Journal : liste qui garde une trace des actions réalisées sur un ordinateur.
+Réseau : ensemble des ordinateurs reliés entre eux.
+
+CONSEIL
+Ne cherchez pas à comprendre tous les mots techniques. Comparez simplement les heures et repérez ce qui se passe juste après l'ouverture de la pièce jointe.
+
+FIN DE LA PREUVE E-003
