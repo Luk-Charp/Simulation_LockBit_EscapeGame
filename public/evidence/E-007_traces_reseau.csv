@@ -1,8 +1,8 @@
-timestamp_utc,source_host,destination,destination_port,protocol,action,context
-2023-11-03T18:40:19Z,WS-FIN-07,203.0.113.77,443,TCP,allowed,Adresse TEST-NET-3 réservée à la documentation
-2023-11-03T18:41:02Z,WS-FIN-07,updates.hexa-example.example,443,TLS,allowed,Domaine fictif observé après exécution du document
-2023-11-03T18:52:44Z,WS-FIN-07,192.0.2.10,445,TCP,allowed,Accès SMB vers serveur interne AD-01
-2023-11-03T18:54:09Z,WS-FIN-07,192.0.2.21,445,TCP,allowed,Accès SMB vers FILE-SRV-01
-2023-11-03T18:55:31Z,WS-FIN-07,192.0.2.22,445,TCP,allowed,Accès SMB vers FILE-SRV-02
-2023-11-04T08:55:14Z,WS-FIN-07,203.0.113.77,443,TCP,blocked,Connexion bloquée après isolement partiel
-2023-11-04T09:00:02Z,IT-ADMIN-02,192.0.2.10,3389,TCP,allowed,Accès d'administration attendu après alerte
+Heure,Ordinateur à l'origine,Destination,Type de communication,Résultat,Explication simple
+03/11 18:40,WS-FIN-07,203.0.113.77,Connexion vers Internet,Autorisée,Adresse fictive utilisée pour représenter un serveur extérieur
+03/11 18:41,WS-FIN-07,updates.hexa-example.example,Connexion vers un site,Autorisée,Nom de domaine fictif contacté juste après l'ouverture du document
+03/11 18:52,WS-FIN-07,AD-01,Connexion à un serveur interne,Autorisée,Le poste échange avec un serveur de l'entreprise
+03/11 18:54,WS-FIN-07,FILE-SRV-01,Accès à un espace partagé,Autorisé,Le poste contacte le premier espace de stockage
+03/11 18:55,WS-FIN-07,FILE-SRV-02,Accès à un espace partagé,Autorisé,Le poste contacte le second espace de stockage
+04/11 08:55,WS-FIN-07,203.0.113.77,Tentative de connexion vers Internet,Bloquée,L'équipe informatique a commencé à limiter les communications
+04/11 09:00,IT-ADMIN-02,AD-01,Connexion d'administration,Autorisée,Action normale de l'équipe informatique après l'alerte
