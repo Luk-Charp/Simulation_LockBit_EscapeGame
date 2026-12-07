@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import {
   Activity, AlertTriangle, ArrowDownRight, ArrowRight, AudioLines, BadgeCheck, Bell, BookOpen,
   Check, ChevronRight, Clock3, Command, Crosshair, FileSearch, FileText, Fingerprint, FolderOpen,
-  Globe2, HardDrive, Inbox, LayoutDashboard, LockKeyhole, MapPinned, Menu, Network, Play, Radio,
+  Globe2, HardDrive, Inbox, LayoutDashboard, LockKeyhole, MapPinned, Menu, Network, Play, Radio, Monitor, Server, Paperclip, AlertCircle,
   Search, Shield, ShieldAlert, Terminal, X, BookmarkPlus, Lightbulb
 } from "lucide-react";
 
@@ -15,7 +15,7 @@ const missions: Mission[] = [
   { id: 4, title: "Comprendre le message", subtitle: "Vérifier ce que signifie le nom LockBit", detail: "Le message découvert réclame de l'argent et affiche un nom connu. Vérifiez ce que les preuves permettent réellement d'affirmer.", icon: Fingerprint, tasks: ["Lire le message découvert sur l'ordinateur", "Découvrir ce qu'est un rançongiciel", "Comparer le message avec la fiche de contexte", "Distinguer ce qui est certain de ce qui reste à vérifier"] },
   { id: 5, title: "Raconter l'enquête", subtitle: "Présenter ce que vous avez découvert", detail: "Votre enquête touche à sa fin. Rassemblez les indices dans un récit clair, en séparant les faits observés des suppositions.", icon: FileText, tasks: ["Remettre les événements dans l'ordre", "Expliquer comment l'incident a pu commencer", "Présenter les indices les plus importants", "Rédiger une conclusion avec les questions encore ouvertes"] }
 ];
-type Section = "overview" | "missions" | "mail" | "evidence" | "timeline" | "osint" | "terminal" | "notebook" | "report";
+type Section = "overview" | "missions" | "mail" | "evidence" | "timeline" | "osint" | "terminal" | "notebook" | "workstations" | "report";
 const nav: { id: Section; label: string; icon: typeof LayoutDashboard; group: string }[] = [
   { id: "overview", label: "Vue d'ensemble", icon: LayoutDashboard, group: "ESPACE DE TRAVAIL" },
   { id: "missions", label: "Missions", icon: Crosshair, group: "ESPACE DE TRAVAIL" },
@@ -25,6 +25,7 @@ const nav: { id: Section; label: string; icon: typeof LayoutDashboard; group: st
   { id: "osint", label: "Explorateur OSINT", icon: Globe2, group: "OUTILS D'ENQUÊTE" },
   { id: "terminal", label: "Terminal", icon: Terminal, group: "OUTILS D'ENQUÊTE" },
   { id: "notebook", label: "Carnet d'enquête", icon: BookOpen, group: "OUTILS D'ENQUÊTE" },
+  { id: "workstations", label: "Accès aux postes", icon: Monitor, group: "OUTILS D'ENQUÊTE" },
   { id: "report", label: "Rapport final", icon: FileText, group: "CLÔTURE" }
 ];
 const initialTasks: Record<number, boolean[]> = { 1: [false, false, false, false], 2: [false, false, false, false], 3: [false, false, false, false], 4: [false, false, false, false], 5: [false, false, false, false] };
@@ -82,6 +83,7 @@ function App() {
         {section === "mail" && <MailPage />}
         {section === "evidence" && <EvidencePage search={search} setSearch={setSearch} onCollect={addNotebookItem} notebook={notebook}/>}
         {section === "notebook" && <NotebookPage items={notebook} onRemove={item => setNotebook(prev => prev.filter(value => value !== item))}/> }
+        {section === "workstations" && <WorkstationsPage onCollect={addNotebookItem} notebook={notebook}/> }
         {section === "timeline" && <TimelinePage />}
         {section === "osint" && <OsintPage />}
         {section === "terminal" && <TerminalPage value={terminalInput} setValue={setTerminalInput} lines={terminalLines} setLines={setTerminalLines}/>}
@@ -160,6 +162,36 @@ function ChallengePanel({ missionId, onCorrect }: { missionId:number; onCorrect:
     {checked && <div className={correct?"challenge-feedback success":"challenge-feedback"}><b>{correct?"Bonne réponse":"Pas tout à fait"}</b><p>{correct?challenge.explanation:"Réessayez. Vous pouvez consulter les indices ou demander un indice avant de répondre à nouveau."}</p></div>}
   </div>;
 }
+
+function WorkstationsPage({ onCollect, notebook }: { onCollect:(id:string,title:string)=>void; notebook:string[] }) {
+  const [selected,setSelected] = useState("WS-FIN-07");
+  const [tab,setTab] = useState<"overview"|"mail"|"activity">("overview");
+  const devices = [
+    { id:"WS-FIN-07", user:"Hugo Morel", login:"h.morel", department:"Comptabilité", type:"Poste employé", status:"Poste à examiner en priorité", tone:"danger", detail:"C'est le premier ordinateur cité dans le signalement. La pièce jointe Facture_Novembre.docm y a été ouverte le 3 novembre à 18:39.", facts:["Pièce jointe ouverte : 03/11 à 18:39","Alerte de sécurité : 03/11 à 18:42","Compte svc_backup utilisé : 03/11 à 18:52","Documents modifiés : 04/11 à partir de 08:46"] },
+    { id:"FILE-SRV-01", user:"Service de fichiers 1", login:"—", department:"Stockage partagé", type:"Serveur de fichiers", status:"Accès indisponible", tone:"warning", detail:"Un espace de stockage partagé devenu inaccessible. Le compte svc_backup a tenté de s'y connecter le 4 novembre à 08:57 ; la tentative a été refusée.", facts:["Tentative svc_backup : 04/11 à 08:57","Résultat : refusée","Espace partagé déconnecté par l'équipe IT à 09:00"] },
+    { id:"FILE-SRV-02", user:"Service de fichiers 2", login:"—", department:"Stockage partagé", type:"Serveur de fichiers", status:"Accès indisponible", tone:"warning", detail:"Un second espace de stockage partagé devenu inaccessible. Le compte svc_backup a tenté de s'y connecter le 4 novembre à 08:58 ; la tentative a été refusée.", facts:["Tentative svc_backup : 04/11 à 08:58","Résultat : refusée","Espace partagé déconnecté par l'équipe IT à 09:00"] }
+  ];
+  const device=devices.find(d=>d.id===selected)||devices[0];
+  const saved=notebook.some(item=>item.startsWith("PC-"+device.id+" —"));
+  return <><PageHeading eyebrow="ENVIRONNEMENT HEXATECH / POSTES ET SERVEURS" title="Accès aux postes" desc="Explorez les équipements cités dans le dossier. Sélectionnez un ordinateur pour consulter les éléments disponibles et reconstituer les événements."/>
+    <div className="workstation-layout">
+      <aside className="panel workstation-list"><div className="workstation-list-head"><span className="section-eyebrow">ÉQUIPEMENTS IDENTIFIÉS</span><b>3 équipements</b></div>
+        {devices.map(d=><button key={d.id} className={selected===d.id?"device-select active":"device-select"} onClick={()=>{setSelected(d.id);setTab("overview");}}><span className={d.type==="Poste employé"?"device-icon employee":"device-icon server"}>{d.type==="Poste employé"?<Monitor size={19}/>:<Server size={19}/>}</span><span className="device-copy"><b>{d.id}</b><small>{d.user}</small><em className={d.tone}>{d.status}</em></span><ChevronRight size={15}/></button>)}
+        <div className="device-legend"><span><i className="legend-dot red"/> Poste employé</span><span><i className="legend-dot amber"/> Serveur partagé</span></div>
+      </aside>
+      <section className="panel workstation-detail">
+        <div className="device-detail-head"><div><span className="section-eyebrow">{device.type.toUpperCase()}</span><h2>{device.id}</h2><p>{device.user} · {device.department}</p></div><span className={"device-status "+device.tone}>{device.status}</span></div>
+        <p className="device-description">{device.detail}</p>
+        <div className="device-tabs"><button className={tab==="overview"?"active":""} onClick={()=>setTab("overview")}>Vue générale</button>{device.id==="WS-FIN-07"&&<button className={tab==="mail"?"active":""} onClick={()=>setTab("mail")}><Mail size={14}/> Messagerie</button>}<button className={tab==="activity"?"active":""} onClick={()=>setTab("activity")}>Activité</button></div>
+        {tab==="overview"&&<><div className="device-facts-grid">{device.facts.map((fact,i)=><div className="device-fact" key={fact}><span>{String(i+1).padStart(2,"0")}</span><b>{fact}</b></div>)}</div><div className="device-callout"><AlertCircle size={17}/><p>{device.id==="WS-FIN-07"?"Les preuves disponibles désignent ce poste comme point de départ de l'analyse. Cela ne suffit pas, à lui seul, à établir toute la chaîne de l'incident.":"Ces équipements sont des serveurs de fichiers, pas des ordinateurs personnels. Ils sont concernés par l'incident car les dossiers partagés sont devenus inaccessibles."}</p></div></>}
+        {tab==="mail"&&<div className="suspicious-mail"><div className="mail-reconstruction"><AlertCircle size={15}/> RECONSTITUTION PÉDAGOGIQUE — LE COURRIEL ORIGINAL N'EST PAS FOURNI</div><div className="suspicious-mail-meta"><div><span>EXPÉDITEUR</span><b>Non identifié dans les preuves disponibles</b></div><div><span>DESTINATAIRE</span><b>Hugo Morel · h.morel</b></div><div><span>DATE D'OUVERTURE DE LA PIÈCE JOINTE</span><b>03 novembre 2023 · 18:39</b></div><div><span>OBJET</span><b>Facture_Novembre</b></div></div><div className="mail-message-body"><p>Bonjour,</p><p>Veuillez trouver ci-joint le document relatif à la facture de novembre.</p><p>Cordialement,</p><p className="mail-redacted">[Contenu reconstitué pour l'exercice — texte original inconnu]</p></div><div className="suspicious-attachment"><Paperclip size={19}/><div><b>Facture_Novembre.docm</b><small>Document bureautique · pièce jointe mentionnée dans E-001, E-003 et E-006</small></div><span className="attachment-warning">SUSPECTE</span></div><button className="collect-evidence" onClick={()=>onCollect("PC-"+device.id,"Courriel suspect et pièce jointe Facture_Novembre.docm")}>{saved?<Check size={15}/>:<BookmarkPlus size={15}/>} {saved?"Ajouté au carnet":"Ajouter cet indice au carnet"}</button><p className="device-caution">Le texte ci-dessus est une illustration et non une copie du courriel reçu. Les preuves confirment le nom de la pièce jointe et son ouverture, mais ne donnent ni l'expéditeur ni l'objet exact.</p></div>}
+        {tab==="activity"&&<div className="device-activity"><div className="activity-intro">Événements documentés dans les journaux E-005 et E-006</div>{(device.id==="WS-FIN-07"?[["03/11 · 18:39","Ouverture de Facture_Novembre.docm","E-006"],["03/11 · 18:40","Word lance PowerShell","E-006"],["03/11 · 18:42","Alerte de sécurité","E-006"],["03/11 · 18:52","Connexion du compte svc_backup","E-005 / E-006"],["03/11 · 18:53","Droits supplémentaires accordés","E-005 / E-006"],["04/11 · 08:46","Des documents changent de nom","E-006"],["04/11 · 08:48","De nombreux fichiers sont modifiés","E-006"]]:device.facts.map((fact,i)=>[fact.split(": ")[0],fact,"E-005"])).map((event,i)=><div className="device-event" key={i}><span className="event-dot"/><time>{event[0]}</time><b>{event[1]}</b><small>{event[2]}</small></div>)}</div>}
+      </section>
+    </div>
+    <div className="device-source-note"><Shield size={15}/><span>Les trois équipements affichés sont les seuls identifiés dans les preuves actuellement disponibles : un poste utilisateur et deux serveurs de fichiers. Aucun autre PC employé n'est explicitement nommé dans le dossier.</span></div>
+  </>;
+}
+
 function NotebookPage({ items, onRemove }: { items:string[]; onRemove:(item:string)=>void }) {
   return <><PageHeading eyebrow="OUTILS D'ENQUÊTE / NOTES" title="Carnet d'enquête" desc="Rassemblez les preuves importantes au fil de votre exploration. Le carnet est sauvegardé automatiquement sur cet appareil."/><div className="notebook-layout"><section className="panel notebook-main"><div className="panel-head"><div><span className="section-eyebrow">ÉLÉMENTS CONSERVÉS</span><h2>{items.length} indice{items.length>1?"s":""} ajouté{items.length>1?"s":""}</h2></div><BookOpen size={20}/></div>{items.length===0?<div className="notebook-empty"><BookmarkPlus size={28}/><b>Votre carnet est encore vide</b><p>Ouvrez la salle des preuves et utilisez « Ajouter au carnet d'enquête » pour conserver les pièces utiles.</p></div>:<div className="notebook-items">{items.map(item=><div className="notebook-item" key={item}><span><BookmarkPlus size={16}/></span><b>{item}</b><button onClick={()=>onRemove(item)} aria-label={"Retirer "+item}><X size={15}/></button></div>)}</div>}</section><aside className="panel notebook-side"><span className="section-eyebrow">CONSEIL D'ENQUÊTE</span><h2>Fait ou hypothèse ?</h2><p>Une preuve indique ce qui a été observé. Une hypothèse propose une explication qui doit encore être vérifiée.</p><p>Gardez cette distinction en tête lorsque vous préparerez votre rapport final.</p></aside></div></>;
 }
