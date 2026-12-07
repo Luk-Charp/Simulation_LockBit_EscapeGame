@@ -1,0 +1,41 @@
+IDÉES POUR LES PROCHAINES ÉVOLUTIONS
+Projet : Opération Chronos / Simulation LockBit Escape Game
+Dépôt : Luk-Charp/Simulation_LockBit_EscapeGame
+Branche cible : main
+
+Ce fichier centralise les idées à développer ultérieurement. Rien de cette liste n'est considéré comme déjà implémenté.
+
+1. Mise en scène de l'attaque
+- Ajouter une image montrant un écran d'ordinateur touché par le ransomware : fichiers chiffrés, message de rançon et ambiance crédible de poste infecté.
+- Ajouter une capture d'écran du faux e-mail de phishing, cohérente avec les éléments de preuve du scénario et la pièce jointe piégée.
+
+2. Enquête sur l'expéditeur du mail
+- Permettre au joueur de retrouver l'adresse IP d'origine ou l'infrastructure d'envoi à partir des éléments techniques du faux e-mail (notamment les en-têtes simulés).
+- Prévoir une piste autour d'une société écran utilisée pour masquer l'identité des responsables.
+- Faire progresser l'enquête jusqu'à l'identification de l'administrateur lié à cette structure.
+- Les indices devront être découverts et recoupés par le joueur, sans lui donner directement la réponse.
+
+3. Enquête sur l'administrateur et intervention
+- Introduire un service de renseignement gouvernemental fictif dans le scénario, qui transmettrait des informations complémentaires permettant de remonter jusqu'à l'adresse IP utilisée par l'administrateur.
+- Faire exploiter ces informations dans le jeu pour situer géographiquement l'infrastructure ou le point de connexion associé à cette IP.
+- Construire une séquence narrative dans laquelle une équipe d'intervention est envoyée après validation des informations et dans le cadre de l'autorisation prévue par le scénario.
+- Important pour la cohérence : une adresse IP ne permet généralement pas, à elle seule, de connaître une adresse physique précise. Le jeu devra présenter la géolocalisation comme une piste approximative, ensuite confirmée par d'autres éléments fictifs de l'enquête.
+
+4. Conclusion de l'enquête
+- Créer une image de conclusion montrant l'équipe d'intervention avec les pirates informatiques fictifs capturés.
+- Garder une représentation clairement scénarisée et cohérente avec l'univers visuel du jeu.
+
+5. Améliorations de l'interface et des outils
+- Revoir l'interface d'affichage des ordinateurs à distance pour la rendre plus réaliste, lisible et agréable à utiliser.
+- Développer le terminal intégré au jeu : commandes simulées, réponses cohérentes, historique des commandes et progression liée aux découvertes du joueur. Le terminal doit rester pédagogique et ne pas exécuter de commandes sur de vrais systèmes.
+
+6. Amélioration de la difficulté et de la progression
+- Rendre les pistes moins explicites.
+- Supprimer les formulations du type « Ce que vous devez faire » qui indiquent directement l'action attendue.
+- Laisser le joueur déduire les prochaines étapes à partir des documents, journaux, e-mails et recoupements.
+- Conserver un niveau accessible aux débutants : les indices doivent être subtils, mais les informations nécessaires doivent bien être présentes dans les éléments consultables.
+
+Notes de conception
+- Distinguer systématiquement les faits établis par les preuves, les hypothèses du joueur et les éléments fictifs ajoutés pour les besoins du scénario.
+- Ne pas inventer rétroactivement de preuves en les présentant comme des éléments déjà présents dans le dossier.
+- Maintenir un scénario fictif, pédagogique et sans interaction avec de véritables systèmes ou personnes.
